@@ -1,9 +1,11 @@
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
-from app.database import db_session, init_db
-from app.schemas import ListOut
+from app.database import init_db
+from app.lists import router as lists_router
 from app.seed import seed_inbox
+from app.tags import router as tags_router
+from app.tasks import router as tasks_router
 
 app = FastAPI(title="Listly API")
 
@@ -13,6 +15,10 @@ app.add_middleware(
     allow_methods=["*"],
     allow_headers=["*"],
 )
+
+app.include_router(lists_router)
+app.include_router(tasks_router)
+app.include_router(tags_router)
 
 
 @app.on_event("startup")
@@ -24,12 +30,3 @@ def on_startup() -> None:
 @app.get("/health")
 def health() -> dict:
     return {"status": "ok"}
-
-
-@app.get("/lists", response_model=list[ListOut])
-def get_lists() -> list[dict]:
-    with db_session() as conn:
-        rows = conn.execute(
-            "SELECT id, name, is_default, created_at FROM list ORDER BY id"
-        ).fetchall()
-    return [dict(row) for row in rows]
