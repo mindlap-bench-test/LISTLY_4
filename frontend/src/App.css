@@ -1,0 +1,126 @@
+.app {
+  display: flex;
+  height: 100vh;
+  font-family: sans-serif;
+}
+
+.sidebar {
+  width: 220px;
+  border-right: 1px solid #ddd;
+  padding: 1rem;
+}
+
+.sidebar-error {
+  color: #b00020;
+  font-size: 0.85rem;
+}
+
+.sidebar ul {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 1rem;
+}
+
+.list-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.35rem 0.25rem;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.list-row.active {
+  background: #eef3ff;
+  font-weight: 600;
+}
+
+.list-name {
+  flex: 1;
+}
+
+.list-actions button {
+  font-size: 0.75rem;
+  margin-left: 0.25rem;
+}
+
+.new-list-form {
+  display: flex;
+  gap: 0.25rem;
+}
+
+.new-list-form input {
+  flex: 1;
+  min-width: 0;
+}
+
+.task-view {
+  flex: 1;
+  padding: 1rem;
+  overflow-y: auto;
+}
+
+.new-task-form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.task-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.task-item {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.4rem 0;
+  border-bottom: 1px solid #eee;
+}
+
+.task-item.editing form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  flex: 1;
+}
+
+.task-item.done .task-title {
+  text-decoration: line-through;
+  color: #999;
+}
+
+.task-title {
+  flex: 1;
+}
+
+.task-due {
+  font-size: 0.8rem;
+  color: #666;
+}
+
+.task-priority {
+  font-size: 0.75rem;
+  padding: 0.1rem 0.4rem;
+  border-radius: 4px;
+  text-transform: capitalize;
+}
+
+.priority-low {
+  background: #e6f4ea;
+  color: #1e7d32;
+}
+
+.priority-medium {
+  background: #fff4e0;
+  color: #8a5a00;
+}
+
+.priority-high {
+  background: #fde7e7;
+  color: #b00020;
+}
