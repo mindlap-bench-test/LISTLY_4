@@ -15,8 +15,178 @@
   font-size: 0.85rem;
 }
 
+.sidebar ul {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 1rem;
+}
+
+.list-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.35rem 0.25rem;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.list-row.active {
+  background: #eef3ff;
+  font-weight: 600;
+}
+
+.list-name {
+  flex: 1;
+}
+
+.list-actions button {
+  font-size: 0.75rem;
+  margin-left: 0.25rem;
+}
+
+.new-list-form {
+  display: flex;
+  gap: 0.25rem;
+}
+
+.new-list-form input {
+  flex: 1;
+  min-width: 0;
+}
+
 .task-view {
   flex: 1;
   padding: 1rem;
+  overflow-y: auto;
+}
+
+.new-task-form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.task-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.task-item {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.4rem 0;
+  border-bottom: 1px solid #eee;
+}
+
+.task-item.editing form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  flex: 1;
+}
+
+.task-item.done .task-title {
+  text-decoration: line-through;
+  color: #999;
+}
+
+.task-title {
+  flex: 1;
+}
+
+.task-due {
+  font-size: 0.8rem;
   color: #666;
+}
+
+.task-priority {
+  font-size: 0.75rem;
+  padding: 0.1rem 0.4rem;
+  border-radius: 4px;
+  text-transform: capitalize;
+}
+
+.priority-low {
+  background: #e6f4ea;
+  color: #1e7d32;
+}
+
+.priority-medium {
+  background: #fff4e0;
+  color: #8a5a00;
+}
+
+.priority-high {
+  background: #fde7e7;
+  color: #b00020;
+}
+
+.tag-manager {
+  margin-bottom: 1rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid #eee;
+}
+
+.tag-manager h3 {
+  margin: 0 0 0.4rem;
+  font-size: 0.9rem;
+}
+
+.tag-manager-list {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  padding: 0;
+  margin: 0 0 0.5rem;
+}
+
+.new-tag-form {
+  display: flex;
+  gap: 0.25rem;
+}
+
+.tag-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  background: #eef3ff;
+  color: #2a4f9e;
+  font-size: 0.75rem;
+  padding: 0.1rem 0.5rem;
+  border-radius: 999px;
+}
+
+.tag-chip.removable button {
+  border: none;
+  background: none;
+  cursor: pointer;
+  color: inherit;
+  font-size: 0.9rem;
+  line-height: 1;
+  padding: 0;
+}
+
+.task-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+}
+
+.tag-picker {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  flex-basis: 100%;
+}
+
+.tag-option {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  font-size: 0.8rem;
 }
