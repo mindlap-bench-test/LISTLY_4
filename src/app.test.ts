@@ -38,7 +38,7 @@ test('stores and retrieves a page visit record over the API', async () => {
       body: JSON.stringify({ url: 'https://example.com/jwt-refresh', title: 'JWT Refresh Tokens' }),
     });
     assert.equal(createRes.status, 201);
-    const created = await createRes.json();
+    const created = (await createRes.json()) as { id: number; url: string };
     assert.equal(created.url, 'https://example.com/jwt-refresh');
 
     const getRes = await fetch(`${baseUrl}/api/page-visits/${created.id}`);
