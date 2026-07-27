@@ -47,3 +47,12 @@ test('returns undefined for a missing page visit', () => {
 
   assert.equal(repository.getById(999), undefined);
 });
+
+test('derives a normalized domain from the url', () => {
+  const db = openDatabase(':memory:');
+  const repository = new PageVisitRepository(db);
+
+  const created = repository.create({ url: 'https://WWW.Example.com/path?query=1' });
+
+  assert.equal(created.domain, 'example.com');
+});

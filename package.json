@@ -11,7 +11,7 @@
     "dev": "tsx watch src/index.ts",
     "build": "tsc -p tsconfig.build.json",
     "start": "node dist/index.js",
-    "test": "tsx --test src/app.test.ts src/models/pageVisit.test.ts",
+    "test": "tsx --test src/app.test.ts src/models/pageVisit.test.ts src/models/search.test.ts",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
