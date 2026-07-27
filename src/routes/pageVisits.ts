@@ -1,8 +1,30 @@
 import { Router } from 'express';
-import type { PageVisitRepository } from '../models/pageVisit.js';
+import type { PageVisitRepository, SearchPageVisitsQuery } from '../models/pageVisit.js';
+
+function toSingleString(value: unknown): string | undefined {
+  return typeof value === 'string' && value.trim().length > 0 ? value : undefined;
+}
 
 export function createPageVisitsRouter(repository: PageVisitRepository): Router {
   const router = Router();
+
+  router.get('/', (req, res) => {
+    const { q, tags, topic, domain, dateFrom, dateTo } = req.query;
+
+    const searchQuery: SearchPageVisitsQuery = {
+      q: toSingleString(q),
+      tags: typeof tags === 'string'
+        ? tags.split(',').map((tag) => tag.trim()).filter((tag) => tag.length > 0)
+        : undefined,
+      topic: toSingleString(topic),
+      domain: toSingleString(domain),
+      dateFrom: toSingleString(dateFrom),
+      dateTo: toSingleString(dateTo),
+    };
+
+    const results = repository.search(searchQuery);
+    res.json(results);
+  });
 
   router.post('/', (req, res) => {
     const { url } = req.body ?? {};

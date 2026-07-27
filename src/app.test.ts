@@ -64,3 +64,73 @@ test('returns 404 for a missing page visit', async () => {
     assert.equal(res.status, 404);
   });
 });
+
+async function createPageVisit(baseUrl: string, body: Record<string, unknown>) {
+  const res = await fetch(`${baseUrl}/api/page-visits`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(body),
+  });
+  return res.json();
+}
+
+test('search finds pages by natural language query', async () => {
+  await withServer(async (baseUrl) => {
+    await createPageVisit(baseUrl, {
+      url: 'https://example.com/oauth-guide',
+      title: 'OAuth Guide',
+      summary: 'An overview of OAuth 2.0 flows.',
+      keywords: ['oauth'],
+    });
+    await createPageVisit(baseUrl, {
+      url: 'https://example.com/pasta-recipe',
+      title: 'Pasta Recipe',
+      summary: 'How to make carbonara.',
+    });
+
+    const res = await fetch(`${baseUrl}/api/page-visits?q=OAuth`);
+    assert.equal(res.status, 200);
+    const results = await res.json();
+    assert.equal(results.length, 1);
+    assert.equal(results[0].title, 'OAuth Guide');
+  });
+});
+
+test('search filters by domain, topic, and tags query params', async () => {
+  await withServer(async (baseUrl) => {
+    await createPageVisit(baseUrl, {
+      url: 'https://docs.example.com/oauth',
+      title: 'OAuth Docs',
+      topics: ['security'],
+      keywords: ['oauth'],
+    });
+    await createPageVisit(baseUrl, {
+      url: 'https://blog.example.com/oauth',
+      title: 'OAuth Blog Post',
+      topics: ['security'],
+      keywords: ['oauth'],
+    });
+
+    const byDomain = await fetch(`${baseUrl}/api/page-visits?domain=docs.example.com`);
+    assert.deepEqual((await byDomain.json()).map((p: { title: string }) => p.title), ['OAuth Docs']);
+
+    const byTopic = await fetch(`${baseUrl}/api/page-visits?topic=security`);
+    assert.equal((await byTopic.json()).length, 2);
+
+    const byTag = await fetch(`${baseUrl}/api/page-visits?tags=oauth`);
+    assert.equal((await byTag.json()).length, 2);
+  });
+});
+
+test('search filters by date range', async () => {
+  await withServer(async (baseUrl) => {
+    const created = await createPageVisit(baseUrl, { url: 'https://example.com/page' });
+    const today = created.createdAt.slice(0, 10);
+
+    const inRange = await fetch(`${baseUrl}/api/page-visits?dateFrom=${today}&dateTo=${today}`);
+    assert.equal((await inRange.json()).length, 1);
+
+    const outOfRange = await fetch(`${baseUrl}/api/page-visits?dateFrom=2999-01-01`);
+    assert.equal((await outOfRange.json()).length, 0);
+  });
+});
