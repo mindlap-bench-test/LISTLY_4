@@ -1,6 +1,7 @@
 import express, { type Express } from 'express';
 import type { PageVisitRepository } from './models/pageVisit.js';
 import { createPageVisitsRouter } from './routes/pageVisits.js';
+import { createSearchRouter } from './routes/search.js';
 
 const EMPTY_STATE_HTML = `<!doctype html>
 <html lang="en">
@@ -36,6 +37,7 @@ export function createApp(repository: PageVisitRepository): Express {
   });
 
   app.use('/api/page-visits', createPageVisitsRouter(repository));
+  app.use('/api/search', createSearchRouter(repository));
 
   return app;
 }

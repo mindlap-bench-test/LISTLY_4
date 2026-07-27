@@ -64,3 +64,63 @@ test('returns 404 for a missing page visit', async () => {
     assert.equal(res.status, 404);
   });
 });
+
+test('searches page visits via the API with a natural language query', async () => {
+  await withServer(async (baseUrl) => {
+    await fetch(`${baseUrl}/api/page-visits`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        url: 'https://developer.example.com/oauth-guide',
+        title: 'OAuth Guide',
+        summary: 'An overview of OAuth 2.0 flows.',
+        keywords: ['oauth'],
+        topics: ['security'],
+      }),
+    });
+    await fetch(`${baseUrl}/api/page-visits`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        url: 'https://blog.example.com/cooking-pasta',
+        title: 'How to cook pasta',
+        summary: 'A simple guide to boiling pasta.',
+        keywords: ['pasta'],
+        topics: ['food'],
+      }),
+    });
+
+    const res = await fetch(`${baseUrl}/api/search?q=oauth`);
+    assert.equal(res.status, 200);
+    const body = (await res.json()) as { count: number; results: Array<{ title: string }> };
+    assert.equal(body.count, 1);
+    assert.equal(body.results[0].title, 'OAuth Guide');
+  });
+});
+
+test('searches page visits via the API with a domain filter', async () => {
+  await withServer(async (baseUrl) => {
+    await fetch(`${baseUrl}/api/page-visits`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ url: 'https://blog.example.com/cooking-pasta', title: 'How to cook pasta' }),
+    });
+    await fetch(`${baseUrl}/api/page-visits`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ url: 'https://developer.example.com/oauth-guide', title: 'OAuth Guide' }),
+    });
+
+    const res = await fetch(`${baseUrl}/api/search?domain=blog.example.com`);
+    assert.equal(res.status, 200);
+    const body = (await res.json()) as { count: number };
+    assert.equal(body.count, 1);
+  });
+});
+
+test('rejects a search request with an invalid date filter', async () => {
+  await withServer(async (baseUrl) => {
+    const res = await fetch(`${baseUrl}/api/search?dateFrom=not-a-date`);
+    assert.equal(res.status, 400);
+  });
+});
