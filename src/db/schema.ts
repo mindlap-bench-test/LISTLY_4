@@ -1,0 +1,17 @@
+export const SCHEMA_SQL = `
+CREATE TABLE IF NOT EXISTS page_visits (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  url TEXT NOT NULL UNIQUE,
+  title TEXT,
+  summary TEXT,
+  keywords TEXT NOT NULL DEFAULT '[]',
+  topics TEXT NOT NULL DEFAULT '[]',
+  entities TEXT NOT NULL DEFAULT '[]',
+  reading_duration_seconds INTEGER,
+  visit_count INTEGER NOT NULL DEFAULT 1,
+  notes TEXT,
+  highlights TEXT NOT NULL DEFAULT '[]',
+  created_at TEXT NOT NULL DEFAULT (datetime('now')),
+  updated_at TEXT NOT NULL DEFAULT (datetime('now'))
+);
+`;
